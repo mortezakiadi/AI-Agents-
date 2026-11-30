@@ -218,4 +218,4 @@ In the end, the limit is how much output you can honestly stand behind. You rais
 
 ---
 
-**Previous:** [Part 1: Vibe Coding and Agentic Engineering](../01-vibe-coding-and-agentic-engineering/README.md) · **Next:** Part 3 (coming soon) · [Back to all parts](../README.md)
+**Previous:** [Part 1: Vibe Coding and Agentic Engineering](../01-vibe-coding-and-agentic-engineering/README.md) · **Next:** [Part 3: Inside an AI Agent](../03-inside-an-ai-agent/README.md) · [Back to all parts](../README.md)
