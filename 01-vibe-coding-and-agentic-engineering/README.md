@@ -186,6 +186,14 @@ Agents can do more every year. A person still has to answer for the code.
 
 ---
 
+## Try this
+
+![Check your last five sessions](images/check-your-sessions.png)
+
+Look back at the last five times agent code went into a real project. Answer these four questions for each one. Then ask if the stakes were low enough for the sessions where you were vibe coding.
+
+---
+
 ## Summary
 
 - Vibe coding is fine for throwaway work and risky for anything real.
