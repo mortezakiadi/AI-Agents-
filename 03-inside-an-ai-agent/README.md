@@ -236,4 +236,4 @@ Still, a harness has limits. It can check that a test exists, but it cannot chec
 
 ---
 
-**Previous:** [Part 2: Finding Where You Stand](../02-finding-where-you-stand/README.md) · **Next:** Part 4 (coming soon) · [Back to all parts](../README.md)
+**Previous:** [Part 2: Finding Where You Stand](../02-finding-where-you-stand/README.md) · **Next:** [Part 4: What the Agent Sees](../04-what-the-agent-sees/README.md) · [Back to all parts](../README.md)

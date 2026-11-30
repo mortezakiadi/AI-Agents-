@@ -302,3 +302,7 @@ Finally, a spec can only describe what you want. It is still up to people to dec
 | `templates/spec-template.md` | A blank spec with the seven parts |
 | `examples/library-search-spec.md` | The example spec from Section 9 |
 | `tools/spec_check.py` | A small Python script that checks a spec for missing parts and vague words |
+
+---
+
+**Previous:** [Part 4: What the Agent Sees](../04-what-the-agent-sees/README.md) · [Back to all parts](../README.md)
