@@ -1,6 +1,6 @@
 # Working with AI Coding Agents
 
-A series of technical briefs about how to work well with AI coding agents. Each part is written in plain language and explains one big idea with lots of diagrams.
+A series of technical briefs about how to work well with AI coding agents. Each part explains one big idea with lots of pictures and short, simple text.
 
 | Part | Topic | What it covers |
 |---|---|---|
