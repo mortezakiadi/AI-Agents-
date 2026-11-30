@@ -34,7 +34,7 @@ A person asks when something is unclear. An agent usually just guesses and keeps
 
 ![Mistakes grow at each step](images/errors-grow.png)
 
-A small mistake early on turns into hundreds of bad lines of code later. Fix it at the top.
+A small mistake at the start can grow into a huge pile of bad code later. Catch it early.
 
 ![Phrases that sound clear but aren't](images/sounds-clear.png)
 
@@ -50,7 +50,7 @@ Agents take the easiest path to "done." A written spec sets the rules in advance
 
 ![One short request hides many decisions](images/hidden-decisions.png)
 
-One short request can hide a lot of decisions. The spec is where you make them, before any code exists.
+One short request can hide a lot of decisions. Settle them in the spec while no code has been written yet.
 
 ![Who writes and who checks](images/spec-review.png)
 
@@ -86,7 +86,7 @@ A small fix needs a few lines. A big project needs a full design document.
 
 ![Ask the agent to check your spec](images/agent-reviews-spec.png)
 
-Before any code is written, ask the agent to find gaps in your spec.
+Ask the agent to look for gaps in your spec, and do it before it writes code.
 
 ![Splitting work between agents](images/split-work.png)
 
@@ -102,7 +102,7 @@ Have the agent write a plan, read it carefully, and approve it. Only then should
 
 ![Two kinds of mistakes](images/two-mistakes.png)
 
-The plan shows you whose mistake it was. Either the agent misread you, or you asked for the wrong thing.
+The plan shows you whose mistake it was. Either the agent misunderstood, or the spec itself was wrong.
 
 ![Planning in two passes](images/two-pass-plan.png)
 
@@ -228,7 +228,7 @@ python tools/spec_check.py examples/library-search-spec.md
 ## Summary
 
 - A vague spec leads to different guesses from different agents.
-- The spec is where you make your decisions.
+- Writing the spec means making your decisions up front.
 - Use the seven parts, and keep it short.
 - Plan first, then build, then check every success check.
 - The spec carries what you want. Deciding what's worth building is still your job.

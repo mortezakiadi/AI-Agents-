@@ -70,7 +70,7 @@ Most of us move between these zones every day. That's normal. Just pick the righ
 
 ![Zone 3 can look like zone 4](images/zone3-looks-like-zone4.png)
 
-The most dangerous spot is being in zone 3 while thinking you're in zone 4. The code looks fine, but there's no real plan and not enough tests behind it.
+The biggest danger is thinking you're in zone 4 when you're really in zone 3. Everything seems fine, but there's no real plan and too few tests.
 
 ---
 
@@ -90,7 +90,7 @@ Agents can help with the outer loop too. For example, a loop can sort a busy pro
 
 ![Six levels of automation](images/automation-levels.png)
 
-People describe AI coding in levels, like self-driving cars. At level 5, the "lights-off factory," no human writes or reads the code.
+Some people rate AI coding in levels, the way self-driving cars are rated. At the top level, the "lights-off factory," people never see the code at all.
 
 ![Where developers really are](images/where-people-are.png)
 
@@ -106,7 +106,7 @@ Across many teams, more AI has meant more code but lower quality. AI is trained 
 
 ![Two ways to run a software factory](images/two-factories.png)
 
-A better way is to spend about an hour planning first. Then agents can build two to three times faster and still keep good quality.
+A better way is to plan for about an hour first. Then agents can build much faster and the quality stays high.
 
 ---
 
@@ -120,9 +120,9 @@ In 2026, Karpathy suggested "agentic engineering." You direct agents, and doing 
 
 ## Four habits
 
-![Plan, direct, test, own](images/four-habits.png)
+![Four habits that hold up good work](images/four-habits.png)
 
-Plan, direct, test, and own. If one is missing, the others start to fail. If you are starting from zero, set up tests first.
+Plan, guide, test, and take ownership. If one is missing, the others start to slip. If you're starting from scratch, set up tests first.
 
 ![Writer agent and checker agent](images/maker-and-checker.png)
 
@@ -150,7 +150,7 @@ Agents make experienced developers much stronger. Beginners might skip the pract
 
 ![What developers expected and what was measured](images/productivity-study.png)
 
-In a 2025 study by METR, 16 experienced developers expected AI to make them 24% faster. They were actually 19% slower. Afterwards, they still believed they had been 20% faster.
+In a 2025 study by METR, 16 skilled developers guessed AI would speed them up by 24%. In fact they worked 19% slower. Afterwards they still thought they'd been 20% faster.
 
 ![The speed-up depends on the task](images/gains-by-task.png)
 
@@ -198,7 +198,7 @@ Look back at the last five times agent code went into a real project. Answer the
 
 - Vibe coding is fine for throwaway work and risky for anything real.
 - Agents made coding fast. Reviewing and checking are now most of the job.
-- Plan, direct, test, own.
+- Plan, guide, test, and take ownership.
 - Give agents only as much freedom as you can check.
 
 ---

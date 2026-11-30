@@ -18,19 +18,19 @@ When you work with an AI agent, the message you type is a tiny part of what it r
 
 ![What fills the context window](images/context-window.png)
 
-The context window is the agent's working memory. Your prompt is often less than 5% of it. Tool outputs usually take up the most space.
+The context window is the agent's working memory. What you type is usually a tiny slice of it. Tool results tend to fill the most room.
 
 ![A prompt and a context](images/prompt-vs-context.png)
 
-A prompt is one message. Context is everything the model reads on every turn, and it keeps changing.
+A prompt is one message. Context is everything the AI rereads at each step, and it keeps changing.
 
 ![The model starts fresh every time](images/starts-fresh.png)
 
 The model forgets everything between calls. That's why the window is the only thing you can control.
 
-![Everything is paid for on every turn](images/paid-every-turn.png)
+![Everything you add costs you every turn](images/paid-every-turn.png)
 
-Everything you add gets sent again on every turn. That costs time and some of the model's attention.
+Whatever you add gets sent again at each step. That costs time and some of the AI's focus.
 
 ![Let the files remember the rules](images/files-remember-the-rules.png)
 
@@ -84,7 +84,7 @@ Big projects can have one small root file plus a file in each folder. The agent 
 
 ![What gets attention](images/attention-order.png)
 
-Some things stay at the top of the window. Chat and tool output keep piling up and push older things out of view.
+Some things always sit near the front of the window. Chat and tool results keep piling up and push older things out of view.
 
 ![Chat fades, files last](images/chat-fades.png)
 
@@ -92,7 +92,7 @@ If you told the agent something in chat a while ago, it may be lost. Put lasting
 
 ![Most setups have too many tools](images/too-many-tools.png)
 
-Most setups have more tools than they need. Every extra tool costs attention on every turn.
+Most setups have more tools than they need. Each extra tool takes up attention at every step.
 
 ---
 
@@ -120,7 +120,7 @@ How full the window is matters. What's in it matters just as much.
 
 ![Compaction](images/compaction.png)
 
-Summarize the oldest part of the window. It works best when you ask for a progress note on purpose.
+Replace the earliest part of the window with a summary. It works best when you ask for a progress note yourself.
 
 ![Offloading](images/offloading.png)
 
@@ -154,7 +154,7 @@ MCP is a standard way to plug outside tools into an agent, like a database or a 
 
 ![Servers eat the window](images/server-budget.png)
 
-Every server's tool list is sent on every turn. Five big servers can use 25,000 tokens before any real work starts.
+Each server's list of tools is sent at every step. Five big servers can use 25,000 tokens before any real work starts.
 
 ![A tool description can hide an attack](images/poisoned-tool.png)
 
@@ -205,7 +205,7 @@ A clean context and a clear spec work together. [Part 5](../05-clear-specs-for-a
 ## Summary
 
 - Your prompt is a tiny part of what the agent reads. Choose the rest carefully.
-- Keep AGENTS.md short and write it yourself.
+- Write AGENTS.md yourself, and keep it short.
 - Put lasting rules in files, not in chat.
 - Stay around 40% full. When a session goes bad, start over.
 - Treat every connected server like code from a stranger.

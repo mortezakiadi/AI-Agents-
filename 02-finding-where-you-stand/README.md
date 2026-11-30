@@ -18,7 +18,7 @@ People often describe AI coding as a ladder you climb. A ladder mixes up two dif
 
 ![A ladder and a map](images/ladder-vs-map.png)
 
-Most popular ladders spend most of their steps on a single agent. They squeeze everything about running many agents into the top few steps.
+Most of the steps on popular ladders are about one agent. Running many agents gets crammed into the last few.
 
 ![Two different skills](images/two-skills.png)
 
@@ -58,7 +58,7 @@ A goal keeps working until a clear finish line is reached. A loop runs again and
 
 ![How to earn more autonomy](images/earn-autonomy.png)
 
-To give an agent more freedom, you need two things. One is a clear stopping point. The other is a checker that isn't the agent that did the work.
+To give an agent more freedom, you need two things: a clear point where it should stop, and a checker that's separate from the agent that wrote the work.
 
 ![A triage loop](images/triage-loop.png)
 
@@ -98,7 +98,7 @@ A lot of features started out as scripts people wrote by hand. Later the tools a
 
 ![How the four habits change](images/habits-on-the-map.png)
 
-As you step back, the spec has to carry more of the load. The "own" habit never moves.
+The less you watch, the more your written plan has to explain. Owning the result never changes.
 
 ---
 
@@ -106,7 +106,7 @@ As you step back, the spec has to carry more of the load. The "own" habit never 
 
 ![One task at each stage](images/rate-limit-example.png)
 
-Here is the same task at each of the five stages. The higher the stage, the more the spec and the tests have to do.
+Here's one task, adding a password reset, done at each of the five stages. The higher the stage, the more the plan and the tests have to do.
 
 ---
 
@@ -142,7 +142,7 @@ So plan in small steps that you can check one at a time.
 
 ![A nice dashboard is not stage 5](images/nice-dashboard.png)
 
-Lots of people who say they're at S5 are really at S4 with a nice dashboard.
+Plenty of people who say they're at S5 are really at S4, just with a fancy screen.
 
 ![Five ways to misread the map](images/misreadings.png)
 

@@ -26,7 +26,7 @@ You rent the model from an AI company. You build the harness around it.
 
 ![Same model, different harness](images/same-model-different-harness.png)
 
-On one test, the same model went from the bottom third to the top five. Only the harness changed.
+On one test, the same model jumped from near the bottom to near the top. The only thing that changed was the harness.
 
 ![The seven parts of a harness](images/harness-parts.png)
 
@@ -94,7 +94,7 @@ If something must always happen, use a hook. If the agent should choose when to 
 
 ![Skills are loaded only when needed](images/skills-on-demand.png)
 
-A skill is a folder with a how-to guide for one kind of job. The agent only loads it when it needs it.
+Each skill is a folder of how-to steps for one kind of job. The agent opens it only when it needs it.
 
 ![A popular collection of skills](images/skills-collection.png)
 
@@ -110,9 +110,9 @@ Keep logs from the start. You'll want them the first time something breaks.
 
 ---
 
-## Every mistake becomes a rule
+## Turn each mistake into a fix
 
-![Every mistake becomes a rule](images/mistake-becomes-rule.png)
+![Turn each mistake into a lasting fix](images/mistake-becomes-rule.png)
 
 When the agent makes a mistake, add a rule, a hook, or a check so it can't happen again. Your harness ends up shaped by your own mistakes, which is why you can't just download a good one.
 
@@ -142,7 +142,7 @@ About an hour of planning up front lets agents work faster without losing qualit
 
 ![What checks can and cannot see](images/what-checks-cannot-see.png)
 
-Hooks can check that tests exist. They can't tell if the code is worth keeping. That judgment stays with a person.
+Hooks can check that tests exist. They can't tell whether the code is any good. A person has to judge that.
 
 ![Stack reviewers](images/stack-reviewers.png)
 
@@ -178,17 +178,17 @@ Models are trained inside certain harnesses. That's why the same model can feel 
 
 ![A simple weekly habit](images/weekly-habit.png)
 
-Once a week, pick your biggest problem and add the missing part. Over a few months the harness becomes your own.
+Once a week, pick your biggest problem and add the missing part. Over time, the harness ends up fitting the way you work.
 
 ---
 
 ## Summary
 
-- Agent = model + harness. Most of the difference comes from the harness.
+- Model + harness = agent. The harness makes most of the difference.
 - When something goes wrong, ask what the harness was missing.
 - Files and Git, a sandbox, few tools, hooks, and logs are the key parts.
 - Turn every mistake into a rule, a hook, or a check.
-- A harness can't judge whether code is worth keeping. A person does that.
+- A harness can't tell whether code is any good. A person does that.
 
 ---
 
