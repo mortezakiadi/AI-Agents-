@@ -4,10 +4,12 @@ Last updated: YYYY-MM-DD
 
 <!--
 How to use this template:
-- Keep the whole spec to 1-2 pages. Link to background instead of pasting it.
-- Say WHAT you want and what must not break. Leave HOW to the agent's plan.
-- Test each sentence: could two people read it and build two different things?
-  If yes, make it more specific.
+- Try to keep the whole spec to one or two pages, and link to background
+  documents instead of pasting them in.
+- Describe the result you want and what must not break, and let the agent
+  suggest the coding steps in its plan.
+- For each sentence, ask whether two people could read it and build two
+  different things. If they could, add more detail.
 - Delete these comments before you hand the spec to an agent.
 -->
 

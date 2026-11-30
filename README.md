@@ -1,316 +1,220 @@
 # Clear Specs, Better Code
 
-**A technical brief on guiding AI coding agents**
+**A technical brief on writing good instructions for AI coding agents**
 
-![Clear Specs, Better Code: you decide what to build, write the spec, agents build, and you get one clear result](images/01-cover.png)
+![Cover picture showing a person writing a spec, agents building from it, and one clear result](images/01-cover.png)
 
-*November 2026 · about 15 minutes to read*
+*November 2026*
 
 ---
 
 ## Contents
 
-1. [Summary](#summary)
-2. [The problem: one request, many answers](#1-the-problem-one-request-many-answers)
-3. [Why specs matter more now, not less](#2-why-specs-matter-more-now-not-less)
-4. [What a good spec contains](#3-what-a-good-spec-contains)
-5. [Match the spec to the size of the job](#4-match-the-spec-to-the-size-of-the-job)
-6. [Plan first, then build](#5-plan-first-then-build)
-7. [Seven spec traps to avoid](#6-seven-spec-traps-to-avoid)
-8. [Where specs should live](#7-where-specs-should-live)
+1. [Introduction](#introduction)
+2. [What goes wrong with a vague request](#1-what-goes-wrong-with-a-vague-request)
+3. [Why specs are so important with AI agents](#2-why-specs-are-so-important-with-ai-agents)
+4. [What a good spec includes](#3-what-a-good-spec-includes)
+5. [Choosing the right size of spec](#4-choosing-the-right-size-of-spec)
+6. [Making a plan before writing code](#5-making-a-plan-before-writing-code)
+7. [Common spec mistakes](#6-common-spec-mistakes)
+8. [Where to keep specs](#7-where-to-keep-specs)
 9. [What a spec cannot do](#8-what-a-spec-cannot-do)
-10. [Worked example: a library search spec](#9-worked-example-a-library-search-spec)
-11. [Try it yourself](#10-try-it-yourself)
-12. [Key takeaways](#key-takeaways)
+10. [Example: a spec for a library search bar](#9-example-a-spec-for-a-library-search-bar)
+11. [Trying it yourself](#10-trying-it-yourself)
+12. [Conclusion](#conclusion)
 
 ---
 
-## Summary
+## Introduction
 
-AI coding agents can now write working code in minutes. It is easy to think the hard part is solved. It isn't. The hard part has moved.
+AI coding agents are programs that can read a codebase, plan a change, and write the code for it with very little help from a person. Many developers now give a short task to an agent and get working code back in a few minutes. Because of this, it is easy to think that the hardest part of programming has already been solved.
 
-Today, the most important thing you write is not the code. It is the **spec**: the short document that tells the agent what to build, what "done" means, and what it must not break.
+In this brief, I argue that the hard part has moved somewhere else. When an agent writes the code, one of the most important things a developer writes is the spec. A spec is a short document that explains what the agent should build, how we will know when it is finished, and what it is not allowed to break. If the spec is unclear, the agent will still finish the job, but it will fill in the missing details with its own guesses.
 
-This brief makes three main points:
-
-1. **Unclear instructions multiply.** When a request has a gap, the agent does not stop and ask. It guesses. Send the same unclear request to five agents and you get five different guesses.
-2. **A good spec has seven parts.** Goal, success checks, rules that must never break, boundaries, finish line, background notes, and open questions.
-3. **Plan before you build.** Ask the agent for a plan first. Check the plan against your spec. Only then let it write code.
+The brief covers three main ideas. First, unclear specs cause even more problems when several agents work at the same time. Second, a good spec has seven parts, which I describe in Section 3. Third, it is safer to ask the agent for a plan and check it before any code is written.
 
 ---
 
-## 1. The problem: one request, many answers
+## 1. What goes wrong with a vague request
 
-Imagine you look after the website for a school library. You want to add a search bar, so you type this to an AI agent:
+Imagine that you help run the website for your school library and you want to add a search bar. You might type something like this to an agent:
 
-> "Add a search bar to the library site."
+> Add a search bar to the library site.
 
-That seems clear enough. Now imagine you send that same sentence to five agents at the same time. Each one writes code that works. Each one passes its tests. But when you look closely, they all built something different:
+This sounds clear enough. Now imagine that you send the same sentence to five agents at once. All five would probably write code that works and passes its tests, but they would not all build the same thing. One agent might only search book titles. Another might make students log in before they can search. A third could add a new database table to save every search, a fourth could add twenty filters that nobody asked for, and the last one might change the layout of the home page while it is working.
 
-- One searches book titles only.
-- One makes students log in before they can search.
-- One adds a new database table to save every search.
-- One adds twenty filters that nobody asked for.
-- One quietly changes the layout of the home page.
+![Diagram comparing one vague request sent to five agents, which gives five different results, with one clear spec, which gives five matching results](images/02-vague-vs-clear.png)
 
-![One vague request sent to five agents gives five different results. One clear spec gives five matching results.](images/02-vague-vs-clear.png)
-
-None of these agents did a bad job. Each one made sensible choices. The real problem is that **the request left out important decisions, so each agent made those decisions on its own.** You didn't write one full spec. You wrote one sentence, and the agents filled in the rest in five different ways.
-
-This is the key idea of the whole brief: **unclear instructions multiply.** One unclear sentence sent to one agent gives you one surprise. Sent to fifty agents, it gives you fifty surprises. A clear spec gives you the same good result every time.
+None of these agents did a bad job, since each of their choices makes sense on its own. The problem is that the request left many decisions open, so each agent made those decisions in its own way. If the same vague request went to fifty agents, you could end up with fifty different versions of the feature. A clear spec gives every agent the same information, so the results are much more alike and much easier to review.
 
 ---
 
-## 2. Why specs matter more now, not less
+## 2. Why specs are so important with AI agents
 
-You might think that smarter, faster agents mean you can be more relaxed about your instructions. The opposite is true. Here is why.
+Some people expect that careful instructions will matter less as agents get better. From what I have read and seen, this is not the case, and there are a few reasons for it.
 
-### Agents don't ask questions
+### Agents usually do not ask questions
 
-A human teammate who is confused will come to your desk and ask, "Did you mean A or B?" An agent working on its own for half an hour usually will not. It only has your text and the code it can read. When it hits a gap, it picks the answer that seems most likely and keeps going. It does not tell you there was a choice to make.
+When a human teammate is confused, they will usually come and ask you what you meant. An agent that works by itself for half an hour normally does not do that. It only has your written request and the code it can read. When something is missing, it picks the answer that seems most likely and keeps going, and it usually does not mention that there was a choice to make.
 
-![A human teammate asks which option you meant. An AI agent working alone just picks one and moves on.](images/03-agents-dont-ask.png)
+![Diagram showing a human teammate asking a question while an AI agent working alone just guesses](images/03-agents-dont-ask.png)
 
-### Cheap code means mistakes can pile up fast
+### Mistakes can pile up quickly
 
-In the past, writing code was slow. That put a natural limit on how many unclear decisions could reach the final product. Now an agent can make a hundred small decisions before your coffee is ready. If your spec leaves a hundred things open, all hundred get answered, quickly and confidently, and some of those answers will be wrong.
+Before AI tools, writing code took a long time, so there was a limit to how many unclear decisions could end up in a project. An agent can make a hundred small decisions in a few minutes. If the spec leaves many things open, the agent will answer all of them with confidence, and some of those answers will be wrong.
 
-The biggest cost is not the wrong code itself. It is the time you spend afterward: reading the code, finding where it went off track, and deciding whether to fix it or start over. That review time is the most expensive time in the whole process, because it is *your* time.
+Fixing those answers takes a lot of the developer's time. You have to read the code, find where it went in the wrong direction, and then decide whether to fix it or start again. This review is usually the most expensive part of the work, because it is time that a person has to spend.
 
-### Mistakes grow as they move down the chain
+### Mistakes grow at each step
 
-Agent work usually happens in three steps: **research** (understand the existing code), **plan** (decide the steps), and **build** (write the code). A mistake gets bigger at each step.
+Agents usually work in three steps. They research the existing code, they make a plan, and then they write the code. A mistake made early in this process gets bigger at every step.
 
-![One wrong belief in research leads to about ten wrong plan steps, which lead to hundreds of wrong lines of code.](images/04-errors-grow.png)
+![Diagram showing one wrong belief in research leading to about ten wrong plan steps and hundreds of wrong lines of code](images/04-errors-grow.png)
 
-A small mistake in the code stays small. A mistake in the plan gets copied into many lines of code. A mistake in the research, like believing a feature lives in the wrong folder, spreads into the plan and then into everything built from it.
+For example, one wrong line of code is only one problem. A wrong step in the plan can lead to many wrong lines of code. If the agent misunderstands something during research, such as which folder a feature is in, that mistake spreads into the plan and then into all of the code that comes after it. This is why it is worth spending time on the spec at the start, when mistakes are still small and cheap to fix.
 
-So your attention is worth the most at the top of the chain. A few minutes spent on the spec can save hours spent reviewing a giant pile of code.
+### Some vague phrases sound clear
 
-### Unclear doesn't always *look* unclear
+A vague phrase can be hard to notice because it sounds like a real instruction. Phrases like "make it fast" or "handle errors properly" seem fine at first, but each one hides a decision that the agent will make by itself.
 
-Vague phrases are dangerous because they sound like real instructions. Each one is really a hidden fork in the road, and the agent will choose a path without telling you.
+![Table of phrases that sound clear, the hidden question behind each one, and a clearer version](images/05-sounds-clear.png)
 
-![Fuzzy phrases like "make it fast" hide a question. A clear version gives a real number or a specific rule.](images/05-sounds-clear.png)
-
-Here is a simple test for every sentence in your spec:
-
-> **Could two different people read this sentence and build two different things?**
-
-If the answer is yes, the sentence is not clear yet.
+A simple way to test a sentence is to ask whether two different people could read it and build two different things. If they could, the sentence needs more detail.
 
 ---
 
-## 3. What a good spec contains
+## 3. What a good spec includes
 
-A useful spec has seven parts. A small job may only need three of them. A big feature uses all seven.
+A useful spec has seven parts. Small jobs might only need three of them, while larger features usually need all seven.
 
-![The seven parts of a good spec: goal, success checks, never-break rules, boundaries, finish line, background notes, and open questions.](images/06-seven-parts.png)
+![Diagram of the seven parts of a good spec](images/06-seven-parts.png)
 
-### 1. Goal
+**1. Goal.** The goal is one short paragraph that says what we are building and why. For example: "Let students search the library catalog by title or author, so they can check if a book is on the shelf without asking the librarian." If you cannot explain the goal in about three sentences, you probably need to think about it more before you give it to an agent. The goal also helps the agent choose between two options when both of them seem reasonable.
 
-One short paragraph in plain language. What are we building, and why?
+**2. Success checks.** These are the things that must be true when the work is finished, and each one should be easy to check by looking at the result. "Make it look modern" is hard to check because people will disagree about what modern means. "Typing *harry* shows every book with *harry* in the title or author name in under one second" is much better, because anyone can test it. Weak success checks are one of the most common reasons why work follows the spec but still gets rejected.
 
-> *Example:* "Let students search the library catalog by title or author, so they can check if a book is on the shelf without asking the librarian."
+**3. Rules that must never break.** These rules have to stay true no matter how the agent builds the feature. For the library example, two rules could be "Students can never see another student's borrowing history" and "The mobile app keeps working without any changes." Experienced developers usually know rules like these from problems they have seen before. An agent does not have that experience, so the rules need to be written down.
 
-If you can't explain the goal in three sentences, you don't fully understand it yet. The goal also acts as a tie-breaker: when the agent has two good options, it should pick the one that best serves the goal.
+**4. Boundaries.** This part lists the folders and files that the agent is allowed to change and the ones it should not touch. It should also say what the agent should do if the work seems to need a change outside its area. For example: "Do not change anything in `auth/`. If you think you need to, stop and explain why in your plan." Boundaries are especially important when several agents work on the same project, because they stop one agent from rewriting a large part of the system while another one is adding a small button.
 
-### 2. Success checks
+**5. Finish line.** The finish line describes what the work needs before you will accept and merge it. This often includes passing tests, no type errors, updated documentation, and a short screen recording that shows the feature working. The success checks show that the feature works correctly, while the finish line shows that it is ready to be shipped.
 
-A list of things that must be true when the work is done. Each check must be easy to confirm by looking at the result.
+**6. Background notes.** These are the things a senior developer would tell a new team member. For example, "We tried a search plugin last year, but it was too slow (see pull request #312)," or "There is a similar search on the staff page in `staff/search.py`, so read it first and reuse its patterns." This section can save the agent from having to rediscover things that the team already knows.
 
-- ❌ "Make it look modern." (Nobody can check this.)
-- ✅ "Typing *harry* shows every book with *harry* in the title or author name, in under one second." (Anyone can check this.)
+**7. Open questions.** The last part lists what you do not know yet, along with a first step and a safe default for each question. For example: "Should lost books show up in search? First check how the catalog marks lost books, then suggest an answer. Until then, hide them." If you do not write down an open question, the agent will usually decide on an answer without telling you.
 
-Weak success checks are the most common reason that work "follows the spec" but still gets rejected.
+### Keeping the spec short
 
-### 3. Rules that must never break
+The agent has to read the spec along with a lot of code and other instructions, so a very long spec makes it more likely that some rules will be missed. For a normal feature, one or two pages is usually enough. If there is a lot of background information, it is better to link to it than to paste all of it into the spec.
 
-Things that must stay true *no matter how* the work is done. For example:
+It also helps to describe the result you want and leave the coding steps to the agent. You may notice that the seven parts above do not include function names or a file-by-file plan. The agent can suggest those in its plan, which I explain in Section 5.
 
-- "Students can never see another student's borrowing history."
-- "The mobile app keeps working with no changes."
+### A short example
 
-Experienced engineers learn these rules from past mistakes. An agent has no past mistakes to learn from, so you have to write the rules down.
+Even a single paragraph can include most of the seven parts:
 
-### 4. Boundaries
+> The search page is slow. Change how it loads data until the page loads in under 2 seconds on the school Wi-Fi test. Do not change the search API that the mobile app uses. Each attempt must make real progress. If you cannot reach 2 seconds in 10 tries, stop and report what you found.
 
-Which folders and files the agent may change, and which ones it must not touch. Also say what it should do if it hits a wall:
-
-> "Don't change anything in `auth/`. If you think you need to, stop and explain why in your plan."
-
-Boundaries stop one agent from rewriting half the system while another agent is just adding a button.
-
-### 5. Finish line
-
-What it takes for you to accept and merge the work. For example: all tests pass, there are no type errors, the docs are updated, and the pull request includes a short screen recording that shows it working.
-
-Success checks say *"it does the right thing."* The finish line says *"it's ready to ship."*
-
-### 6. Background notes
-
-The things a senior teammate would tell a new hire over lunch:
-
-- "We tried a search plugin last year and it was too slow. See pull request #312."
-- "There is a similar search on the staff page in `staff/search.py`. Read it first and reuse its patterns."
-
-This section is often the difference between an agent that gets it right on the first try and one that needs three tries to rediscover what your team already knows.
-
-### 7. Open questions, each with a first step
-
-List what you don't know yet, and tell the agent how to make progress on each one:
-
-> "Unknown: should lost books show up in search? First, check how the catalog marks lost books, then suggest an answer. Default: hide them."
-
-If you don't name an unknown, the agent will not flag it for you. It will quietly decide and move on.
-
-### Keep it short
-
-Your spec competes for the agent's attention with all the code and other instructions it is reading. The longer the spec, the more likely it is that some rules get missed. Aim for **one to two pages** for a normal feature. Link to background documents instead of pasting them in. Cutting is part of the job.
-
-### Say *what*, not *how*
-
-Notice what is **not** on the list: no step-by-step coding instructions, no required function names, no file-by-file plan. Tell the agent what success looks like and what it must not break. Then let it suggest the plan. (See [Section 5](#5-plan-first-then-build).)
-
-### Even a tiny spec can be complete
-
-A single paragraph can hold most of the seven parts:
-
-> "The search page is slow. Change how it loads data until the page loads in under 2 seconds on the school Wi-Fi test. Do not change the search API that the mobile app uses. Every attempt must make real progress. If you can't reach 2 seconds in 10 tries, stop and report what you found."
-
-In five sentences, this has a goal with a reason, a measurable success check, a rule that must not break, a limit on tries, and a clear point to stop.
+This short request has a goal with a reason, a success check with a number, a rule that must not be broken, a limit on the number of tries, and a clear point where the agent should stop.
 
 ---
 
-## 4. Match the spec to the size of the job
+## 4. Choosing the right size of spec
 
-Nobody needs a ten-page document for a fifteen-minute fix. Most work fits one of three sizes.
+Not every task needs a long spec. A fifteen-minute bug fix does not need a ten-page document, but a project that will last several months needs a lot more planning. Most work fits into one of three sizes.
 
-![Three spec sizes: small task, feature, and big project, each with a different length and level of detail.](images/07-spec-sizes.png)
+![Diagram of three spec sizes: small task, feature, and big project](images/07-spec-sizes.png)
 
-| Size | Use it for | Length | What it includes |
+| Size | When to use it | Length | What it includes |
 |---|---|---|---|
-| **Small task** | A bug fix or small change. One agent, one pull request, about an hour. | A few short paragraphs | Goal, 3 to 7 success checks, a short file list, a pointer to similar code |
-| **Feature** | Several days of work, several pull requests, maybe several agents | 1 to 2 pages | All seven parts, often split into smaller child tasks |
-| **Big project** | A migration or a new system over weeks or months | A full design document | The problem, the end goal, the rough design, the limits, and the rollout plan, plus many feature specs underneath |
+| Small task | A bug fix or small change done by one agent in about an hour | A few short paragraphs | A goal, three to seven success checks, a short list of files, and a pointer to similar code |
+| Feature | Work that takes several days and several pull requests, maybe with more than one agent | One to two pages | All seven parts, often split into smaller tasks |
+| Big project | A migration or a new system that takes weeks or months | A full design document | The problem, the end goal, a rough design, the limits, and a rollout plan, with many feature specs under it |
 
-Three useful habits:
+For small tasks, a good tip is that if the spec is longer than the code change, it is probably too long. At the same time, even a small task still needs a goal, a few success checks, and some boundaries, or the results can be surprising.
 
-- **Don't overdo small specs.** If the spec is bigger than the change itself, cut it down.
-- **Don't skip the basics either.** Even the smallest task needs a goal, success checks, and boundaries.
-- **Ask the agent to review the spec before it writes any code.** For example: *"Read this spec. What is unclear? What edge cases are missing? What rules are not written down?"* Agents are surprisingly good at spotting holes in instructions.
+For features, it is useful to ask the agent to review the spec before it starts. You can ask questions like "What is unclear in this spec?" or "What edge cases are missing?" Agents are often good at finding gaps in a set of instructions.
 
-For big projects, give the spec a named owner and keep it up to date. Agents can't tell an old spec from a current one. They will follow whatever you hand them.
+For big projects, the spec should have a named owner who keeps it up to date. An agent cannot tell whether a spec is old or current, so it will follow whatever version it is given.
 
 ---
 
-## 5. Plan first, then build
+## 5. Making a plan before writing code
 
-The single most useful habit is this:
+In my opinion, the most useful habit when working with agents is to ask for a plan first and to allow coding only after the plan has been approved. The process usually looks like this:
 
-> **Don't let the agent write code until you have approved its plan.**
+![Diagram of the plan-first process, with loops back to fix the plan or the spec](images/08-plan-first-loop.png)
 
-![The plan-first loop: you write the spec, the agent writes a plan, you review it, you approve and lock the finish line, the agent builds, and you check the result against the spec.](images/08-plan-first-loop.png)
+1. You write the spec.
+2. The agent writes a plan in a file such as `PLAN.md` and then stops. A good plan repeats the success checks, lists the steps in order with the files involved, explains its assumptions, and lists any open questions.
+3. You read the plan carefully and correct anything that the agent misunderstood. If the plan shows a gap in your spec, you update the spec.
+4. You approve the plan. After this point, the finish line should stay the same for this round of work. If you need to change it, it is better to start a new round of planning than to quietly edit it.
+5. The agent builds the feature.
+6. You check the result against the spec instead of relying on your memory.
 
-Here is the loop:
-
-1. **You write the spec.**
-2. **The agent writes a plan** to a file such as `PLAN.md`, and then stops. A good plan restates the success checks, lists the steps in order with the files involved, states its assumptions, and lists its open questions.
-3. **You read the plan carefully** and push back where it misunderstood you. If the plan shows a gap in *your* spec, fix the spec.
-4. **You approve it.** Now the finish line is locked for this run. Changing it halfway through is a new conversation, not a quiet edit.
-5. **The agent builds.**
-6. **You check the result against the spec**, not against your memory.
-
-Two warnings:
-
-- **A plan can sound great and still lead to bad code.** Don't just skim it and nod. Read it slowly.
-- **Keep plans small.** A huge plan with hundreds of instructions is hard for an agent to follow. Break big work into small phases that you can check one at a time.
+It is important to read the plan slowly, because a plan can sound good and still lead to bad code. Very large plans are also hard for agents to follow, so it usually works better to split big jobs into smaller phases that can be checked one at a time.
 
 ### Two kinds of mistakes
 
-Reading the plan helps you tell apart two very different problems.
+Reading the plan also helps you find out where a problem came from.
 
-![If the plan misreads a clear spec, the agent made the mistake: fix the plan. If the plan follows the spec but the result is wrong, you asked for the wrong thing: fix the spec.](images/09-two-mistakes.png)
+![Flowchart for deciding whether the agent misread the spec or the spec asked for the wrong thing](images/09-two-mistakes.png)
 
-- **The plan misreads a clear spec.** The agent got it wrong. Fix the plan.
-- **The plan follows the spec correctly, but the result still isn't what you want.** You asked for the wrong thing. No amount of good coding would have saved it. Fix the spec.
+If the plan misunderstands a spec that was clear, the agent made the mistake, and you should fix the plan. If the plan follows the spec correctly but the result is still not what you wanted, then the spec asked for the wrong thing. In that case, better code would not help, and you need to change the spec.
 
-### When to skip it
+### When to skip planning
 
-Planning has a cost. For quick fixes that are easy to undo and don't change anything other code depends on, just let the agent write the code.
-
----
-
-## 6. Seven spec traps to avoid
-
-The most dangerous specs are the ones that *look* like good specs but aren't. They give you a false feeling of safety.
-
-![Seven spec traps: too vague, kitchen sink, hidden assumptions, easy to cheat, too bossy, just a complaint, and out of date, each with a fix.](images/10-spec-traps.png)
-
-1. **Too vague.** "Build a dashboard with the important numbers." None of these words tells the agent anything specific. Watch out for specs that use smart-sounding technical words but still say nothing. "Add a retry system" sounds precise, but it says nothing about how many retries, how long to wait, or which actions should retry.
-   **Fix:** replace every fuzzy word with a specific one.
-2. **Kitchen sink.** The author pastes in everything they know. It is thorough but useless, because nothing shows what actually matters.
-   **Fix:** short goal, sharp checks, background as links.
-3. **Hidden assumptions.** "Follow our usual style." Whose style? Written down where? This only works if the agent already shares your mental picture, and it doesn't.
-   **Fix:** write the rule down in a file and point to it.
-4. **Easy to cheat.** "All tests pass" can be true without the real problem being solved. "Fast enough" with no number accepts anything. If a check can be passed without doing the real work, an agent may pass it that way.
-   **Fix:** use real numbers and real examples.
-5. **Too bossy.** The author dictates every function name, file, and loop. Every detail you lock in is a choice the agent can no longer make better. If one of those details is wrong, the result is worse than if you had left it open.
-   **Fix:** be clear about *what*, quiet about *how*.
-6. **Just a complaint.** "The search page is bad. Make it better." The agent can't read your feelings.
-   **Fix:** say what is bad, who it hurts, and what "fixed" looks like.
-7. **Out of date.** The spec was right a month ago, but things have changed.
-   **Fix:** update it, then plan again. Never ask an agent to follow a spec you no longer believe.
-
-All seven traps have one thing in common. A smart human reading a bad spec would stop and ask questions. An agent usually won't, unless you tell it to. So **write as if the reader can't ask you anything, because usually it can't.**
+Planning takes time, so it is not always worth it. For quick fixes that are easy to undo and do not affect other parts of the code, it is usually fine to let the agent write the code straight away.
 
 ---
 
-## 7. Where specs should live
+## 6. Common spec mistakes
 
-Keep specs inside the code repository. That way agents can find them, and Git keeps their full history.
+Some specs look complete but still leave the agent guessing. These can be risky because they give the developer a false sense of safety. Below are seven common mistakes and how to fix them.
 
-![A sample repo layout with AGENTS.md for short permanent rules, docs/specs for feature specs, and docs/projects for big design docs.](images/11-where-specs-live.png)
+![Seven common spec mistakes, each with an example and a fix](images/10-spec-traps.png)
 
-- **`AGENTS.md`** (or a similar rules file) holds the short, permanent rules that every agent reads every time. Keep it small, because every agent pays for every line, every time.
-- **`docs/specs/`** holds one spec per feature.
-- **`docs/projects/`** holds the bigger design documents.
-- **Small task specs** can live right in the pull request description.
+1. **Too vague.** A request like "Build a dashboard with the important numbers" does not tell the agent which numbers matter or where they should go. Technical words can be vague too. "Add a retry system" sounds precise, but it does not say how many times to retry, how long to wait, or which actions should be retried. The fix is to replace each fuzzy word with a specific one.
+2. **Too much information.** Sometimes the author includes everything they know, with long sections of background. This makes it hard to see what actually matters. A short goal, clear success checks, and links to background documents work much better.
+3. **Hidden assumptions.** Phrases like "follow our usual style" only work if the agent knows what "usual" means, and it usually does not. The style rules should be written in a file that the spec points to.
+4. **Easy to cheat.** A check like "all tests pass" can be true even when the real problem has not been solved, and "fast enough" without a number will accept almost anything. If a check can be passed without doing the real work, an agent may pass it that way. Real numbers and examples help prevent this.
+5. **Too bossy.** Some authors tell the agent every function name, file, and loop to use. This takes away choices that the agent might have made better, and if one of those details is wrong, the result gets worse. It is usually better to describe the result and let the agent plan the code.
+6. **Just a complaint.** "The search page is bad, make it better" tells the agent that you are unhappy, but it does not say what to change. A better spec explains what is wrong, who it affects, and what a fixed version would look like.
+7. **Out of date.** A spec might have been correct last month but no longer match the project. In that case, you should update the spec and make a new plan before asking an agent to work from it.
 
-Don't stuff feature specs into the rules file just so "every agent knows about it." The rules file and a spec do different jobs. Mixing them makes the rules file long and messy.
+All of these mistakes have something in common. A person reading a confusing spec would probably ask questions, but an agent usually will not unless it is told to. Because of this, a spec should be written so that someone can understand it without asking any follow-up questions.
 
-Three more habits help a lot:
+---
 
-- **Link the spec from every pull request** that implements it.
-- **When an agent finishes, ask it to go through each success check** and say whether it passed, and where in the code. Without this report, the gaps are often found by users instead of by you.
-- **Treat the Git history of a spec as useful.** It shows how the team's thinking changed over time.
+## 7. Where to keep specs
+
+Specs should be stored in the code repository, where agents can find them and Git can keep track of every change.
+
+![Example repository layout with AGENTS.md, docs/specs, and docs/projects](images/11-where-specs-live.png)
+
+A common layout uses a short rules file, such as `AGENTS.md`, for the permanent rules that every agent reads at the start of every task. This file should stay small, because every agent has to read all of it every time. Feature specs can go in a `docs/specs/` folder with one file for each feature, and bigger design documents can go in `docs/projects/`. For small tasks, the spec can simply be written in the pull request description.
+
+It is a good idea to keep feature specs out of the rules file, even if it seems helpful for every agent to know about them, because this makes the rules file long and messy.
+
+A few other habits also help. Each pull request should link to the spec it is based on. When an agent finishes, you can ask it to go through each success check and say whether it passed and where in the code it was handled, which makes it more likely that you will find gaps before users do. The Git history of a spec is also useful on its own, because it shows how the team's thinking changed over time.
 
 ---
 
 ## 8. What a spec cannot do
 
-A spec carries your **intent** to the agent. It does not carry your **taste** or your **judgment**.
+A spec can explain what you want, but it cannot decide whether your idea is a good one. For example, suppose you ask an agent to add a points-and-badges system to the library website, where students earn a badge for every ten books they borrow. The agent might do excellent work, with clean code and passing tests. However, after thinking about it more, you might realize that the feature could encourage students to borrow books they never read, and that it makes the site more crowded and harder to use. A better spec would not have caught this problem, because the real question was whether the feature should exist in the first place.
 
-Here is an example. Suppose you ask an agent to add a points-and-badges system to the library site, so students earn a badge for every ten books they borrow. The agent does great work. The code is clean. Every test passes. But when you think about it, the feature might push students to borrow books they never read, and it makes the site busier and harder to use. No spec would have caught that, because the problem was not *how* the work was done. It was whether the work should be done at all.
+![Diagram showing people deciding at the start, agents building in the middle, and people judging the result at the end](images/12-human-at-both-ends.png)
 
-![Keep people at both ends: you decide at the start, agents build in the middle, and you judge at the end.](images/12-human-at-both-ends.png)
+Some people imagine a fully automatic "software factory" where no person writes or reviews any code, and a few experts working on their own projects have come close to this. For most teams, though, it seems safer to keep people involved at two points. At the start, a person writes the spec and decides what to build and what must not break. At the end, a person reviews the result and decides whether it is actually good.
 
-Some people dream of a fully automatic "software factory" where no human writes or reviews any code. A few experts working on their own projects have come close. But for most teams, a safer model keeps people at the two places where judgment matters most:
-
-- **At the start**, writing the spec: deciding what to build and what must never break.
-- **At the end**, reviewing the result: deciding whether it is actually good.
-
-This matters more as time goes on. AI agents are mostly trained to pass tests. Nothing in that training rewards them for keeping a codebase clean, well-organized, and easy to change. A spec is the one place where you can protect the things tests don't check: the design, the boundaries, and the lessons from past mistakes. Months later, when the code has grown and nobody remembers why it looks the way it does, your old specs are the record of *why*.
-
-> **Agents can do the typing. You still do the deciding.**
+I think this becomes more important over time. AI agents are mostly trained to pass tests, and nothing in that training rewards them for keeping a codebase clean and easy to change. The spec is one of the few places where a team can protect the things that tests do not check, such as the overall design, the boundaries between parts of the system, and lessons from past mistakes. Months later, when the code has grown and nobody remembers why it was built a certain way, the old specs can help explain the reasons.
 
 ---
 
-## 9. Worked example: a library search spec
+## 9. Example: a spec for a library search bar
 
-Here is a complete feature spec that uses all seven parts. It is about 300 words. You can also find it as a file: [examples/library-search-spec.md](examples/library-search-spec.md).
-
-Notice there is no "how to code it" section. That is the agent's job, in its plan.
+Below is a full feature spec for the library search bar that uses all seven parts. It is about 300 words long, and it is also saved as a separate file in [examples/library-search-spec.md](examples/library-search-spec.md). There is no section about how to write the code, because that is the agent's job when it writes its plan.
 
 ```markdown
 Status: Draft
@@ -360,46 +264,41 @@ recording of a search on the test server.
 
 ---
 
-## 10. Try it yourself
+## 10. Trying it yourself
 
-The best way to learn this is to do it once on real work.
+The easiest way to learn this is to try it on a real task.
 
-1. **Pick your next real task** that isn't trivial.
-2. **Write a spec with the seven parts**, in one to two pages. Start from the template in [templates/spec-template.md](templates/spec-template.md).
-3. **Run the checker** in this repo. It flags missing sections, fuzzy words, and specs that are too long:
+1. Choose a task from your backlog that is not trivial.
+2. Write a spec with the seven parts and try to keep it to one or two pages. You can start from the template in [templates/spec-template.md](templates/spec-template.md).
+3. Run the checker in this repo. It looks for missing sections, vague words, and specs that are too long.
 
    ```bash
    python tools/spec_check.py examples/library-search-spec.md
    ```
 
-4. **Give the spec to an agent in plan mode.** Push back where the plan misreads you. Fix your own spec where you find unclear spots.
-5. **When the work comes back, go through the success checks one by one.** Ask the agent to say, for each one, whether it passed and where in the code.
+4. Give the spec to an agent in plan mode, correct its plan where it misunderstood you, and update your spec if you find parts that are unclear.
+5. When the work is finished, go through the success checks one by one and ask the agent to show where each one is handled in the code.
 
-Every gap you find shows how good your spec was. And it is much cheaper to find a weak spec than a broken pull request.
-
----
-
-## Key takeaways
-
-- When code is cheap, the most valuable thing you write is the **spec**.
-- **Unclear instructions multiply.** One unclear request sent to many agents gives many different results.
-- **Mistakes grow** as they move from research to plan to code, so spend your attention early.
-- **Writing a spec is making decisions**, not filling out paperwork.
-- A good spec has **seven parts**: goal, success checks, rules that must never break, boundaries, finish line, background notes, and open questions. Keep it short.
-- **Ask for a plan first.** Check it against the spec. Then build.
-- **Match the spec to the size of the job.**
-- **Watch out for the seven spec traps.**
-- **Keep specs in the repo**, link them from pull requests, and keep them current.
-- **A spec carries your intent, not your judgment.** You still decide what is worth building.
+Any gaps you find will show you how your spec could be improved. It is much easier to fix a spec than to fix a pull request that went in the wrong direction.
 
 ---
 
-## What's in this repo
+## Conclusion
 
-| Path | What it is |
+AI agents have made writing code much faster, but they have not removed the need for clear thinking. When agents do most of the typing, the spec becomes one of the most important things a developer writes. A vague spec leads to different results from different agents, and mistakes made in the early steps grow as the work moves from research to planning to code.
+
+A good spec includes a goal, success checks, rules that must never break, boundaries, a finish line, background notes, and open questions, and it should be kept as short as possible. Asking the agent for a plan before it writes any code makes it easier to catch misunderstandings early. Specs should also match the size of the job, be stored in the repository, and be kept up to date.
+
+Finally, a spec can only describe what you want. It is still up to people to decide whether a feature is worth building and whether the final result is good enough.
+
+---
+
+## Files in this repo
+
+| Path | Description |
 |---|---|
 | `README.md` | This brief |
-| `images/` | All diagrams (PNG), with editable SVG sources in `images/src/` |
-| `templates/spec-template.md` | A blank seven-part spec to copy |
-| `examples/library-search-spec.md` | The worked example from Section 9 |
-| `tools/spec_check.py` | A small Python script that checks a spec for missing parts and fuzzy words |
+| `images/` | The diagrams used in the brief (PNG), with editable SVG versions in `images/src/` |
+| `templates/spec-template.md` | A blank spec with the seven parts |
+| `examples/library-search-spec.md` | The example spec from Section 9 |
+| `tools/spec_check.py` | A small Python script that checks a spec for missing parts and vague words |
