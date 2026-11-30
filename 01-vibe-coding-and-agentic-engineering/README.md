@@ -217,4 +217,4 @@ In the end, the key idea is to match the agent's freedom to what you can check a
 
 ---
 
-**Next:** Part 2 (coming soon). [Back to all parts](../README.md)
+**Next:** [Part 2: Finding Where You Stand](../02-finding-where-you-stand/README.md) · [Back to all parts](../README.md)
