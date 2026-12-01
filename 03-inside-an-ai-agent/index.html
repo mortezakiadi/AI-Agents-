@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inside an AI Agent | Working with AI coding agents</title>
+<meta name="description" content="The model, the harness, and the loop, explained with pictures. Part 3 of 5 in an illustrated series on working with AI coding agents.">
+<meta property="og:title" content="Inside an AI Agent">
+<meta property="og:description" content="The model, the harness, and the loop, explained with pictures.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://mortezakiadi.github.io/AI-Agents-/03-inside-an-ai-agent/images/cover.png">
+<meta name="theme-color" content="#F5F7F9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='4' width='24' height='24' fill='%23FFE873' transform='rotate(-7 16 16)'/%3E%3Cpath d='M9 13h13M9 18h9' stroke='%231F2A4D' stroke-width='2' stroke-linecap='round' transform='rotate(-7 16 16)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<main>
+  <div class="wrap menu">
+    <a class="home" href="../">&larr; Working with AI coding agents</a>
+    <nav aria-label="Parts"><a href="#summary">Summary</a><a href="https://github.com/mortezakiadi/AI-Agents-/tree/main/03-inside-an-ai-agent">Source on GitHub</a></nav>
+  </div>
+  <header class="wrap brief-hero">
+    <p class="kicker">Part 3 of 5</p>
+    <h1>Inside an AI Agent</h1>
+    <svg class="underline" viewBox="0 0 400 22" aria-hidden="true"><path class="draw" pathLength="1" style="--d:.15s" d="M4 13 C 70 6, 150 17, 230 10 S 350 5, 396 11"/></svg>
+    <p class="lede">The model, the harness, and the loop, explained with pictures.</p>
+    <ul class="parts-bar" aria-label="All parts"><li><a href="../01-vibe-coding-and-agentic-engineering/">1. Vibe coding</a></li><li><a href="../02-finding-where-you-stand/">2. Where you stand</a></li><li><span aria-current="page">3. Inside an agent</span></li><li><a href="../04-what-the-agent-sees/">4. What it sees</a></li><li><a href="../05-clear-specs-for-ai-agents/">5. Clear specs</a></li></ul>
+    <div class="card cover"><img src="images/cover.png" alt="Cover" width="2400" height="1040"></div>
+  </header>
+  <section class="wrap big-idea" aria-label="The big idea"><div class="note note--yellow"><span class="note-title">The big idea</span><p>An agent is an AI model plus everything built around it. That "everything" is called the harness. Most of what makes an agent good or bad comes from the harness.</p></div></section>
+<section class="wrap chapter" id="model-harness" aria-labelledby="model-harness-h">
+  <div class="chapter-head"><span class="chapter-num">01</span><h2 id="model-harness-h">Model + harness</h2></div>
+  <figure class="fig"><div class="card"><img src="images/talk-vs-act.png" alt="Talking is the easy part" width="2400" height="1000" loading="lazy" decoding="async"></div><figcaption><p>Old assistants could talk. An agent also has to act safely, remember its work, and know when it is done.</p></figcaption></figure>
+  <figure class="fig"><div class="card"><img src="images/model-plus-harness.png" alt="The model and the harness" width="2400" height="1280" loading="lazy" decoding="async"></div><figcaption><p>You rent the model from an AI company. You build the harness around it.</p></figcaption></figure>
+  <figure class="fig"><div class="card"><img src="images/same-model-different-harness.png" alt="Same model, different harness" width="2400" height="1120" loading="lazy" decoding="async"></div><figcaption><p>On one test, the same model jumped from near the bottom to near the top. The only thing that changed was the harness.</p></figcaption></figure>
+  <figure class="fig"><div class="card"><img src="images/harness-parts.png" alt="The seven parts of a harness" width="2400" height="1040" loading="lazy" decoding="async"></div><figcaption><p>A harness has seven main parts. Each one is a bit boring, and each one matters.</p></figcaption></figure>
+  <figure class="fig"><div class="card"><img src="images/tool-details-matter.png" alt="Small tool details matter" width="2400" height="960" loading="lazy" decoding="async"></div><figcaption><p>Small details in the tools make a big difference. One team cut errors a lot just by asking for full file paths.</p></figcaption></figure>
+  <figure class="fig"><div class="card"><img src="images/start-simple.png" alt="Start simple" width="2400" height="960" loading="lazy" decoding="async"></div><figcaption><p>Sometimes you don't need an agent at all. Try the simplest option first.</p></figcaption></figure>
+</section>
+<section class="wrap chapter" id="when-things-go-wrong" aria-labelledby="when-things-go-wrong-h">
+  <div class="chapter-head"><span class="chapter-num">02</span><h2 id="when-things-go-wrong-h">When things go wrong</h2></div>
+  <figure class="fig"><div class="card"><img src="images/blame-the-harness.png" alt="Don&#x27;t just blame the model" width="2400" height="1040" loading="lazy" decoding="async"></div><figcaption><p>When an agent does something silly, people often blame the model. A better question is what you could add to the harness to stop it.</p></figcaption></figure>
+  <figure class="fig"><div class="card"><img src="images/harness-gap.png" alt="The harness gap" width="2400" height="920" loading="lazy" decoding="async"></div><figcaption><p>A model always does better on a clean test than on your real work. Closing that gap is your job.</p></figcaption></figure>
+</section>
+<section class="wrap chapter" id="the-parts-one-by-one" aria-labelledby="the-parts-one-by-one-h">
+  <div class="chapter-head"><span class="chapter-num">03</span><h2 id="the-parts-one-by-one-h">The parts, one by one</h2></div>
+  <figure class="fig"><div class="card"><img src="images/filesystem-and-git.png" alt="Files and Git" width="2400" height="1120" loading="lazy" decoding="async"></div><figcaption><p>The agent forgets, but files remember. Git also lets a person review small, clear changes.</p></figcaption></figure>
+  <figure class="fig"><div class="card"><img src="images/tool-loop.png" alt="The basic agent loop" width="2400" height="1200" loading="lazy" decoding="async"></div><figcaption><p>The agent thinks, uses a tool, looks at the result, and repeats. Most agents get a shell, which is powerful and also risky.</p></figcaption></figure>
+  <figure class="fig"><div class="card"><img src="images/sandbox.png" alt="The sandbox" width="2400" height="1200" loading="lazy" decoding="async"></div><figcaption><p>A sandbox is a closed-off space for the agent. If something goes wrong, the damage stays inside.</p></figcaption></figure>
+  <figure class="fig"><div class="card"><img src="images/prompt-injection.png" alt="How a hidden instruction became an attack" width="2400" height="1120" loading="lazy" decoding="async"></div><figcaption><p>This really happened in 2026. A bot that reads strangers' text should never hold publishing passwords.</p></figcaption></figure>
+  <figure class="fig"><div class="card"><img src="images/agent-with-eyes.png" alt="Give the agent eyes" width="2400" height="1040" loading="lazy" decoding="async"></div><figcaption><p>A built-in browser lets the agent see its own work. That's how one agent noticed a page was broken on phones.</p></figcaption></figure>
+  <figure class="fig"><div class="card"><img src="images/memory-file-cycle.png" alt="How file-based memory works" width="2400" height="1040" loading="lazy" decoding="async"></div><figcaption><p>The model doesn't learn while you use it. It "remembers" by reading and updating a file like AGENTS.md.</p></figcaption></figure>
+  <figure class="fig"><div class="card"><img src="images/dangerous-trio.png" alt="A dangerous combination" width="2400" height="1200" loading="lazy" decoding="async"></div><figcaption><p>Private data, untrusted text, and a way to send data out should never all be in one place.</p></figcaption></figure>
+  <figure class="fig"><div class="card"><img src="images/too-many-tools.png" alt="Too many tools" width="2400" height="880" loading="lazy" decoding="async"></div><figcaption><p>Every tool's description is sent on every turn. Ten focused tools beat fifty that overlap.</p></figcaption></figure>
+  <figure class="fig"><div class="card"><img src="images/hook-or-tool.png" alt="Hook or tool?" width="2400" height="920" loading="lazy" decoding="async"></div><figcaption><p>If something must always happen, use a hook. If the agent should choose when to do it, use a tool.</p></figcaption></figure>
+  <figure class="fig"><div class="card"><img src="images/skills-on-demand.png" alt="Skills are loaded only when needed" width="2400" height="1120" loading="lazy" decoding="async"></div><figcaption><p>Each skill is a folder of how-to steps for one kind of job. The agent opens it only when it needs it.</p></figcaption></figure>
+  <figure class="fig"><div class="card"><img src="images/skills-collection.png" alt="A popular collection of skills" width="2400" height="1040" loading="lazy" decoding="async"></div><figcaption><p>Skills became the main way to reuse good workflows in 2026.</p></figcaption></figure>
+  <figure class="fig"><div class="card"><img src="images/hooks.png" alt="Hooks turn requests into rules" width="2400" height="1112" loading="lazy" decoding="async"></div><figcaption><p>Asking an agent to do something is a request. A hook makes it a rule that always runs.</p></figcaption></figure>
+  <figure class="fig"><div class="card"><img src="images/what-to-log.png" alt="What to record" width="2400" height="960" loading="lazy" decoding="async"></div><figcaption><p>Keep logs from the start. You'll want them the first time something breaks.</p></figcaption></figure>
+</section>
+<section class="wrap chapter" id="turn-each-mistake-into-a-fix" aria-labelledby="turn-each-mistake-into-a-fix-h">
+  <div class="chapter-head"><span class="chapter-num">04</span><h2 id="turn-each-mistake-into-a-fix-h">Turn each mistake into a fix</h2></div>
+  <figure class="fig"><div class="card"><img src="images/mistake-becomes-rule.png" alt="Turn each mistake into a lasting fix" width="2400" height="1280" loading="lazy" decoding="async"></div><figcaption><p>When the agent makes a mistake, add a rule, a hook, or a check so it can't happen again. Your harness ends up shaped by your own mistakes, which is why you can't just download a good one.</p></figcaption></figure>
+</section>
+<section class="wrap chapter" id="the-ralph-loop" aria-labelledby="the-ralph-loop-h">
+  <div class="chapter-head"><span class="chapter-num">05</span><h2 id="the-ralph-loop-h">The Ralph loop</h2></div>
+  <figure class="fig"><div class="card"><img src="images/ralph-loop.png" alt="The Ralph loop" width="2400" height="1280" loading="lazy" decoding="async"></div><figcaption><p>This is a simple loop. Each round starts fresh and reads its progress from files, and it keeps going until the task list is empty.</p></figcaption></figure>
+</section>
+<section class="wrap chapter" id="planning-lessons" aria-labelledby="planning-lessons-h">
+  <div class="chapter-head"><span class="chapter-num">06</span><h2 id="planning-lessons-h">Planning lessons</h2></div>
+  <figure class="fig"><div class="card"><img src="images/small-phases.png" alt="Small phases you can check" width="2400" height="1000" loading="lazy" decoding="async"></div><figcaption><p>A plan that reads well can still build badly. Plan in small steps that you can actually check.</p></figcaption></figure>
+  <figure class="fig"><div class="card"><img src="images/two-factories.png" alt="Two ways to run a software factory" width="2400" height="1200" loading="lazy" decoding="async"></div><figcaption><p>About an hour of planning up front lets agents work faster without losing quality.</p></figcaption></figure>
+</section>
+<section class="wrap chapter" id="what-a-harness-can-t-fix" aria-labelledby="what-a-harness-can-t-fix-h">
+  <div class="chapter-head"><span class="chapter-num">07</span><h2 id="what-a-harness-can-t-fix-h">What a harness can't fix</h2></div>
+  <figure class="fig"><div class="card"><img src="images/what-checks-cannot-see.png" alt="What checks can and cannot see" width="2400" height="960" loading="lazy" decoding="async"></div><figcaption><p>Hooks can check that tests exist. They can't tell whether the code is any good. A person has to judge that.</p></figcaption></figure>
+  <figure class="fig"><div class="card"><img src="images/stack-reviewers.png" alt="Stack reviewers" width="2400" height="1040" loading="lazy" decoding="async"></div><figcaption><p>Different reviewers catch different bugs, so use more than one. The last check should still be a person reading the code.</p></figcaption></figure>
+</section>
+<section class="wrap chapter" id="real-tools" aria-labelledby="real-tools-h">
+  <div class="chapter-head"><span class="chapter-num">08</span><h2 id="real-tools-h">Real tools</h2></div>
+  <figure class="fig"><div class="card"><img src="images/same-parts-different-shapes.png" alt="Different tools, same parts" width="2400" height="1040" loading="lazy" decoding="async"></div><figcaption><p>Different coding tools look different, but they use the same parts underneath.</p></figcaption></figure>
+  <figure class="fig"><div class="card"><img src="images/harness-kits.png" alt="Harness kits" width="2400" height="960" loading="lazy" decoding="async"></div><figcaption><p>Kits now give you the basics ready-made. Start with a rough version and improve it.</p></figcaption></figure>
+  <figure class="fig"><div class="card"><img src="images/brain-hands-session.png" alt="Brain, hands, and session" width="2400" height="1120" loading="lazy" decoding="async"></div><figcaption><p>Newer agents split into a brain, hands, and a session log. If the brain crashes, a new one picks up from the log.</p></figcaption></figure>
+</section>
+<section class="wrap chapter" id="the-harness-keeps-changing" aria-labelledby="the-harness-keeps-changing-h">
+  <div class="chapter-head"><span class="chapter-num">09</span><h2 id="the-harness-keeps-changing-h">The harness keeps changing</h2></div>
+  <figure class="fig"><div class="card"><img src="images/harness-changes-shape.png" alt="As models improve, the harness changes" width="2400" height="1120" loading="lazy" decoding="async"></div><figcaption><p>When models get better, some parts aren't needed anymore. New work then brings new parts.</p></figcaption></figure>
+  <figure class="fig"><div class="card"><img src="images/trained-with-harnesses.png" alt="Models and harnesses shape each other" width="2400" height="1040" loading="lazy" decoding="async"></div><figcaption><p>Models are trained inside certain harnesses. That's why the same model can feel different in different tools.</p></figcaption></figure>
+  <figure class="fig"><div class="card"><img src="images/weekly-habit.png" alt="A simple weekly habit" width="2400" height="1120" loading="lazy" decoding="async"></div><figcaption><p>Once a week, pick your biggest problem and add the missing part. Over time, the harness ends up fitting the way you work.</p></figcaption></figure>
+</section>
+  <section class="wrap big-idea" id="summary" aria-labelledby="summary-h"><div class="note note--green" style="--r:1deg"><span class="note-title" id="summary-h">Summary</span><ul><li>Model + harness = agent. The harness makes most of the difference.</li><li>When something goes wrong, ask what the harness was missing.</li><li>Files and Git, a sandbox, few tools, hooks, and logs are the key parts.</li><li>Turn every mistake into a rule, a hook, or a check.</li><li>A harness can't tell whether code is any good. A person does that.</li></ul></div></section>
+  <nav class="wrap pager" aria-label="More parts">
+<div><a class="note note--blue" style="--r:-1.5deg" href="../02-finding-where-you-stand/"><span class="note-num">&larr; Part 2</span><span class="note-title">Where you stand</span></a></div>
+<div class="next"><a class="note note--orange" style="--r:1.5deg" href="../04-what-the-agent-sees/"><span class="note-num">Part 4 &rarr;</span><span class="note-title">What it sees</span><span class="note-cta">Read it</span></a></div>
+</nav>
+  <p class="wrap fine">Morteza Kiadi, 2026. All diagrams are original. <a href="https://mortezakiadi.github.io/aboutme/">More of my work</a>.</p>
+</main>
+<div class="zoom" id="zoom" role="dialog" aria-label="Diagram, full size" hidden><img alt=""></div>
+<script>
+  // Click a diagram to see it full size; click again or press Escape to close.
+  (function () {
+    var z = document.getElementById("zoom"), zi = z.querySelector("img");
+    function close() { z.classList.remove("open"); z.hidden = true; }
+    document.querySelectorAll(".fig img, .cover img").forEach(function (img) {
+      img.addEventListener("click", function () { zi.src = img.src; zi.alt = img.alt; z.hidden = false; z.classList.add("open"); });
+    });
+    z.addEventListener("click", close);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  })();
+</script>
+</body>
+</html>

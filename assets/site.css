@@ -265,3 +265,20 @@ a.note:hover, a.note:focus-visible {
   .note, .btn, .fig .card { transition: none; }
   a.note:hover, a.note:focus-visible { transform: rotate(var(--r)); }
 }
+
+/* ---------- Code and the collapsible example spec ---------- */
+.flow { margin: -1rem 0 clamp(2.2rem, 5vw, 3.4rem); max-width: 52rem; }
+.flow > p { margin: 0 0 1rem; font-size: 1.12rem; }
+.code {
+  margin: 0; padding: 1rem 1.2rem; overflow-x: auto;
+  background: var(--ink); color: #E9EDF5;
+  font: .92rem/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  border-radius: 4px;
+  box-shadow: 0 18px 28px -20px rgba(31, 42, 77, .6);
+}
+.spec { padding: 1.3rem clamp(1.1rem, 3vw, 1.8rem) 1.2rem; }
+.spec summary { cursor: pointer; font-family: var(--hand); font-weight: 700; font-size: 1.25rem; }
+.spec summary:hover { text-decoration: underline wavy; text-underline-offset: 5px; }
+.spec[open] summary { margin-bottom: 1rem; }
+.spec .code { background: #F5F7F9; color: var(--ink); box-shadow: none; border: 1.5px dashed #D2D9E2; }
+.chapter > ul { max-width: 62ch; margin: 0 0 1.6rem; padding-left: 1.2rem; font-size: 1.12rem; }

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What the Agent Sees | Working with AI coding agents</title>
+<meta name="description" content="Context engineering, explained with pictures. Part 4 of 5 in an illustrated series on working with AI coding agents.">
+<meta property="og:title" content="What the Agent Sees">
+<meta property="og:description" content="Context engineering, explained with pictures.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://mortezakiadi.github.io/AI-Agents-/04-what-the-agent-sees/images/cover.png">
+<meta name="theme-color" content="#F5F7F9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='4' width='24' height='24' fill='%23FFE873' transform='rotate(-7 16 16)'/%3E%3Cpath d='M9 13h13M9 18h9' stroke='%231F2A4D' stroke-width='2' stroke-linecap='round' transform='rotate(-7 16 16)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<main>
+  <div class="wrap menu">
+    <a class="home" href="../">&larr; Working with AI coding agents</a>
+    <nav aria-label="Parts"><a href="#summary">Summary</a><a href="https://github.com/mortezakiadi/AI-Agents-/tree/main/04-what-the-agent-sees">Source on GitHub</a></nav>
+  </div>
+  <header class="wrap brief-hero">
+    <p class="kicker">Part 4 of 5</p>
+    <h1>What the Agent Sees</h1>
+    <svg class="underline" viewBox="0 0 400 22" aria-hidden="true"><path class="draw" pathLength="1" style="--d:.15s" d="M4 13 C 70 6, 150 17, 230 10 S 350 5, 396 11"/></svg>
+    <p class="lede">Context engineering, explained with pictures.</p>
+    <ul class="parts-bar" aria-label="All parts"><li><a href="../01-vibe-coding-and-agentic-engineering/">1. Vibe coding</a></li><li><a href="../02-finding-where-you-stand/">2. Where you stand</a></li><li><a href="../03-inside-an-ai-agent/">3. Inside an agent</a></li><li><span aria-current="page">4. What it sees</span></li><li><a href="../05-clear-specs-for-ai-agents/">5. Clear specs</a></li></ul>
+    <div class="card cover"><img src="images/cover.png" alt="Cover" width="2400" height="1040"></div>
+  </header>
+  <section class="wrap big-idea" aria-label="The big idea"><div class="note note--yellow"><span class="note-title">The big idea</span><p>When you work with an AI agent, the message you type is a tiny part of what it reads. Most of the rest is chosen by the tools around it. Choosing what goes in is called context engineering.</p></div></section>
+<section class="wrap chapter" id="what-s-in-the-window" aria-labelledby="what-s-in-the-window-h">
+  <div class="chapter-head"><span class="chapter-num">01</span><h2 id="what-s-in-the-window-h">What's in the window?</h2></div>
+  <figure class="fig"><div class="card"><img src="images/context-window.png" alt="What fills the context window" width="2400" height="1120" loading="lazy" decoding="async"></div><figcaption><p>The context window is the agent's working memory. What you type is usually a tiny slice of it. Tool results tend to fill the most room.</p></figcaption></figure>
+  <figure class="fig"><div class="card"><img src="images/prompt-vs-context.png" alt="A prompt and a context" width="2400" height="1120" loading="lazy" decoding="async"></div><figcaption><p>A prompt is one message. Context is everything the AI rereads at each step, and it keeps changing.</p></figcaption></figure>
+  <figure class="fig"><div class="card"><img src="images/starts-fresh.png" alt="The model starts fresh every time" width="2400" height="1000" loading="lazy" decoding="async"></div><figcaption><p>The model forgets everything between calls. That's why the window is the only thing you can control.</p></figcaption></figure>
+  <figure class="fig"><div class="card"><img src="images/paid-every-turn.png" alt="Everything you add costs you every turn" width="2400" height="1040" loading="lazy" decoding="async"></div><figcaption><p>Whatever you add gets sent again at each step. That costs time and some of the AI's focus.</p></figcaption></figure>
+  <figure class="fig"><div class="card"><img src="images/files-remember-the-rules.png" alt="Let the files remember the rules" width="2400" height="1080" loading="lazy" decoding="async"></div><figcaption><p>Context can also protect you. If a client project keeps its strict rules in a file, you don't have to remember them yourself.</p></figcaption></figure>
+</section>
+<section class="wrap chapter" id="keep-the-desk-tidy" aria-labelledby="keep-the-desk-tidy-h">
+  <div class="chapter-head"><span class="chapter-num">02</span><h2 id="keep-the-desk-tidy-h">Keep the desk tidy</h2></div>
+  <figure class="fig"><div class="card"><img src="images/tidy-desk.png" alt="A messy desk and a tidy desk" width="2400" height="1200" loading="lazy" decoding="async"></div><figcaption><p>Think of the window as a desk. A good setup keeps only the current task on it and files everything else away.</p></figcaption></figure>
+</section>
+<section class="wrap chapter" id="writing-a-good-agents-md" aria-labelledby="writing-a-good-agents-md-h">
+  <div class="chapter-head"><span class="chapter-num">03</span><h2 id="writing-a-good-agents-md-h">Writing a good AGENTS.md</h2></div>
+  <p>AGENTS.md is a rules file the agent reads at the start of every task.</p>
+  <figure class="fig"><div class="card"><img src="images/agents-md-studies.png" alt="What two studies found" width="2400" height="1200" loading="lazy" decoding="async"></div><figcaption><p>Two studies looked at these files. Files written by people helped. Files written by an AI mostly added cost.</p></figcaption></figure>
+  <figure class="fig"><div class="card"><img src="images/earned-lines.png" alt="What belongs in AGENTS.md" width="2400" height="1240" loading="lazy" decoding="async"></div><figcaption><p>Only write what the agent can't see in the code. Every line should come from a real mistake.</p></figcaption></figure>
+  <figure class="fig"><div class="card"><img src="images/checklist-not-guidebook.png" alt="A checklist, not a handbook" width="2400" height="1080" loading="lazy" decoding="async"></div><figcaption><p>Keep it short, like a pilot's checklist. Many people keep theirs under 60 lines.</p></figcaption></figure>
+  <figure class="fig"><div class="card"><img src="images/file-growth.png" alt="A rules file decays" width="2400" height="1120" loading="lazy" decoding="async"></div><figcaption><p>If nobody looks after it, the file grows and goes out of date. Add a line after a mistake, and take it out once the problem is fixed.</p></figcaption></figure>
+  <figure class="fig"><div class="card"><img src="images/open-standard.png" alt="AGENTS.md became an open standard" width="2400" height="840" loading="lazy" decoding="async"></div><figcaption><p>AGENTS.md is now an open standard, used by tens of thousands of projects.</p></figcaption></figure>
+  <figure class="fig"><div class="card"><img src="images/pink-elephant.png" alt="Warnings can plant the wrong idea" width="2400" height="1080" loading="lazy" decoding="async"></div><figcaption><p>Mentioning something puts it in the agent's head. Use a specific rule instead of a vague warning.</p></figcaption></figure>
+  <figure class="fig"><div class="card"><img src="images/rules-file-hierarchy.png" alt="One root file plus one per folder" width="2400" height="1120" loading="lazy" decoding="async"></div><figcaption><p>Big projects can have one small root file plus a file in each folder. The agent reads the closest one.</p></figcaption></figure>
+</section>
+<section class="wrap chapter" id="where-you-say-it-matters" aria-labelledby="where-you-say-it-matters-h">
+  <div class="chapter-head"><span class="chapter-num">04</span><h2 id="where-you-say-it-matters-h">Where you say it matters</h2></div>
+  <figure class="fig"><div class="card"><img src="images/attention-order.png" alt="What gets attention" width="2400" height="1240" loading="lazy" decoding="async"></div><figcaption><p>Some things always sit near the front of the window. Chat and tool results keep piling up and push older things out of view.</p></figcaption></figure>
+  <figure class="fig"><div class="card"><img src="images/chat-fades.png" alt="Chat fades, files last" width="2400" height="1040" loading="lazy" decoding="async"></div><figcaption><p>If you told the agent something in chat a while ago, it may be lost. Put lasting rules in files, hooks, or the code itself.</p></figcaption></figure>
+  <figure class="fig"><div class="card"><img src="images/too-many-tools.png" alt="Most setups have too many tools" width="2400" height="880" loading="lazy" decoding="async"></div><figcaption><p>Most setups have more tools than they need. Each extra tool takes up attention at every step.</p></figcaption></figure>
+</section>
+<section class="wrap chapter" id="context-rot" aria-labelledby="context-rot-h">
+  <div class="chapter-head"><span class="chapter-num">05</span><h2 id="context-rot-h">Context rot</h2></div>
+  <figure class="fig"><div class="card"><img src="images/context-rot.png" alt="Quality drops as the window fills" width="2400" height="1120" loading="lazy" decoding="async"></div><figcaption><p>As the window fills up, the agent gets worse. Try to stay around 40% full, and wrap up once you pass 60%.</p></figcaption></figure>
+  <figure class="fig"><div class="card"><img src="images/rot-warning-signs.png" alt="Five warning signs" width="2400" height="940" loading="lazy" decoding="async"></div><figcaption><p>Watch for these signs. If you see two of them, stop.</p></figcaption></figure>
+  <figure class="fig"><div class="card"><img src="images/ball-in-the-gutter.png" alt="Once a session goes bad, start over" width="2400" height="1040" loading="lazy" decoding="async"></div><figcaption><p>Pushing a bad session rarely works. Start a fresh one and bring only what still matters.</p></figcaption></figure>
+  <figure class="fig"><div class="card"><img src="images/same-size-different-value.png" alt="Same size, very different value" width="2400" height="960" loading="lazy" decoding="async"></div><figcaption><p>How full the window is matters. What's in it matters just as much.</p></figcaption></figure>
+</section>
+<section class="wrap chapter" id="three-fixes" aria-labelledby="three-fixes-h">
+  <div class="chapter-head"><span class="chapter-num">06</span><h2 id="three-fixes-h">Three fixes</h2></div>
+  <figure class="fig"><div class="card"><img src="images/compaction.png" alt="Compaction" width="2400" height="1080" loading="lazy" decoding="async"></div><figcaption><p>Replace the earliest part of the window with a summary. It works best when you ask for a progress note yourself.</p></figcaption></figure>
+  <figure class="fig"><div class="card"><img src="images/offloading.png" alt="Offloading" width="2400" height="1080" loading="lazy" decoding="async"></div><figcaption><p>For a huge log, keep the start and the end. Save the rest to a file the agent can open if it needs to.</p></figcaption></figure>
+  <figure class="fig"><div class="card"><img src="images/reset.png" alt="Reset" width="2400" height="1040" loading="lazy" decoding="async"></div><figcaption><p>Write a handoff note and start a fresh session. A tool that does none of these three things is really just a chat window.</p></figcaption></figure>
+</section>
+<section class="wrap chapter" id="teaching-through-files" aria-labelledby="teaching-through-files-h">
+  <div class="chapter-head"><span class="chapter-num">07</span><h2 id="teaching-through-files-h">Teaching through files</h2></div>
+  <figure class="fig"><div class="card"><img src="images/memory-levels.png" alt="Three levels of keeping rules up to date" width="2400" height="1060" loading="lazy" decoding="async"></div><figcaption><p>The model doesn't learn while you use it. It learns from the files it reads. Review the rules file regularly, and have a person approve every change.</p></figcaption></figure>
+</section>
+<section class="wrap chapter" id="searching-vs-reading" aria-labelledby="searching-vs-reading-h">
+  <div class="chapter-head"><span class="chapter-num">08</span><h2 id="searching-vs-reading-h">Searching vs. reading</h2></div>
+  <figure class="fig"><div class="card"><img src="images/retrieval-vs-reading.png" alt="Similarity search vs. reading on demand" width="2400" height="1200" loading="lazy" decoding="async"></div><figcaption><p>For code, it's usually better to let the agent search and read the files itself. Pasting in "similar" chunks often brings in the wrong files. Search tools are still useful for outside docs and old incident notes.</p></figcaption></figure>
+</section>
+<section class="wrap chapter" id="connected-servers-mcp" aria-labelledby="connected-servers-mcp-h">
+  <div class="chapter-head"><span class="chapter-num">09</span><h2 id="connected-servers-mcp-h">Connected servers (MCP)</h2></div>
+  <p>MCP is a standard way to plug outside tools into an agent, like a database or a calendar.</p>
+  <figure class="fig"><div class="card"><img src="images/server-budget.png" alt="Servers eat the window" width="2400" height="1040" loading="lazy" decoding="async"></div><figcaption><p>Each server's list of tools is sent at every step. Five big servers can use 25,000 tokens before any real work starts.</p></figcaption></figure>
+  <figure class="fig"><div class="card"><img src="images/poisoned-tool.png" alt="A tool description can hide an attack" width="2400" height="1040" loading="lazy" decoding="async"></div><figcaption><p>A tool's description can hide instructions. The agent can't tell them apart from yours.</p></figcaption></figure>
+  <figure class="fig"><div class="card"><img src="images/break-one-leg.png" alt="Break one leg" width="2400" height="1120" loading="lazy" decoding="async"></div><figcaption><p>An attack needs private data, untrusted text, and a way to send data out. Take away any one of them.</p></figcaption></figure>
+  <figure class="fig"><div class="card"><img src="images/treat-servers-like-packages.png" alt="Treat servers like packages from strangers" width="2400" height="960" loading="lazy" decoding="async"></div><figcaption><p>Treat every server like code from a stranger. Most setups have at least two servers they could remove.</p></figcaption></figure>
+</section>
+<section class="wrap chapter" id="common-mistakes" aria-labelledby="common-mistakes-h">
+  <div class="chapter-head"><span class="chapter-num">10</span><h2 id="common-mistakes-h">Common mistakes</h2></div>
+  <figure class="fig"><div class="card"><img src="images/context-mistakes.png" alt="Eight common context mistakes" width="2400" height="1280" loading="lazy" decoding="async"></div><figcaption><p>Here are eight mistakes people make with context, with a fix for each one.</p></figcaption></figure>
+</section>
+<section class="wrap chapter" id="the-bigger-picture" aria-labelledby="the-bigger-picture-h">
+  <div class="chapter-head"><span class="chapter-num">11</span><h2 id="the-bigger-picture-h">The bigger picture</h2></div>
+  <figure class="fig"><div class="card"><img src="images/tired-reviewer.png" alt="When the outer loop gets skipped" width="2400" height="1080" loading="lazy" decoding="async"></div><figcaption><p>Many teams now make lots of code and skip review. Messy context turns into bad pull requests, and tired reviewers approve them anyway.</p></figcaption></figure>
+  <figure class="fig"><div class="card"><img src="images/two-factories.png" alt="Two ways to run a software factory" width="2400" height="1200" loading="lazy" decoding="async"></div><figcaption><p>The fix is more planning at the start. Removing review only hides the problems.</p></figcaption></figure>
+  <figure class="fig"><div class="card"><img src="images/planning-problems.png" alt="Three problems with planning ahead" width="2400" height="820" loading="lazy" decoding="async"></div><figcaption><p>Planning has its own traps, though.</p></figcaption></figure>
+  <figure class="fig"><div class="card"><img src="images/small-phases.png" alt="Small phases you can check" width="2400" height="1000" loading="lazy" decoding="async"></div><figcaption><p>So plan in small steps, and check each one before moving on.</p></figcaption></figure>
+  <figure class="fig"><div class="card"><img src="images/spec-and-context.png" alt="A clean context and a clear spec" width="2400" height="1360" loading="lazy" decoding="async"></div><figcaption><p>A clean context and a clear spec work together. <a href="../05-clear-specs-for-ai-agents/">Part 5</a> is about the spec.</p></figcaption></figure>
+</section>
+  <section class="wrap big-idea" id="summary" aria-labelledby="summary-h"><div class="note note--green" style="--r:1deg"><span class="note-title" id="summary-h">Summary</span><ul><li>Your prompt is a tiny part of what the agent reads. Choose the rest carefully.</li><li>Write AGENTS.md yourself, and keep it short.</li><li>Put lasting rules in files, not in chat.</li><li>Stay around 40% full. When a session goes bad, start over.</li><li>Treat every connected server like code from a stranger.</li><li>Plan in small steps you can check.</li></ul></div></section>
+  <nav class="wrap pager" aria-label="More parts">
+<div><a class="note note--blue" style="--r:-1.5deg" href="../03-inside-an-ai-agent/"><span class="note-num">&larr; Part 3</span><span class="note-title">Inside an agent</span></a></div>
+<div class="next"><a class="note note--orange" style="--r:1.5deg" href="../05-clear-specs-for-ai-agents/"><span class="note-num">Part 5 &rarr;</span><span class="note-title">Clear specs</span><span class="note-cta">Read it</span></a></div>
+</nav>
+  <p class="wrap fine">Morteza Kiadi, 2026. All diagrams are original. <a href="https://mortezakiadi.github.io/aboutme/">More of my work</a>.</p>
+</main>
+<div class="zoom" id="zoom" role="dialog" aria-label="Diagram, full size" hidden><img alt=""></div>
+<script>
+  // Click a diagram to see it full size; click again or press Escape to close.
+  (function () {
+    var z = document.getElementById("zoom"), zi = z.querySelector("img");
+    function close() { z.classList.remove("open"); z.hidden = true; }
+    document.querySelectorAll(".fig img, .cover img").forEach(function (img) {
+      img.addEventListener("click", function () { zi.src = img.src; zi.alt = img.alt; z.hidden = false; z.classList.add("open"); });
+    });
+    z.addEventListener("click", close);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  })();
+</script>
+</body>
+</html>
